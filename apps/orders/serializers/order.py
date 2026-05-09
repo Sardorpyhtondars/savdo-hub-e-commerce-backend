@@ -48,7 +48,7 @@ class OrderCreateSerializer(serializers.ModelSerializer):
 class OrderStatusUpdateSerializer(serializers.ModelSerializer):
     class Meta:
         model = Order
-        fields = ['status']
+        fields = ['status', 'assigned_to']
 
 
 class OrderListSerializer(serializers.ModelSerializer):
@@ -58,5 +58,5 @@ class OrderListSerializer(serializers.ModelSerializer):
         model = Order
         fields = [
             'id', 'status', 'address', 'note',
-            'total_price', 'items', 'created_at'
+            'total_price', 'assigned_to', 'items', 'created_at'
         ]

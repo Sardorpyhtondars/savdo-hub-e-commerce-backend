@@ -4,7 +4,6 @@ from rest_framework import serializers
 from apps.shared.exceptions.custom_exceptions import CustomException
 from apps.shared.models import Language
 from apps.users.models.users import User
-from apps.users.utils.generate_password import generate_password
 
 from django.contrib.auth import authenticate
 
@@ -12,10 +11,11 @@ from django.contrib.auth import authenticate
 class RegisterSerializer(serializers.ModelSerializer):
     language = serializers.CharField(required=True)
     phone_number = serializers.CharField(required=True)
+    password = serializers.CharField(required=True, write_only=True)
 
     class Meta:
         model = User
-        fields = ['phone_number', 'language']
+        fields = ['phone_number', 'language', 'password']
 
     @staticmethod
     def validate_phone_number(phone_number):
@@ -52,7 +52,7 @@ class RegisterSerializer(serializers.ModelSerializer):
     def create(self, validated_data):
         phone_number = validated_data.get('phone_number')
         language = validated_data.get('language', Language.EN)
-        password = generate_password()
+        password = validated_data.get('password')
         user = User.objects.create_user(
             phone_number=phone_number, password=password, language=language
         )
